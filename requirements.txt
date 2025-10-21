@@ -8,3 +8,5 @@ ipykernel
 xgboost
 lightgbm
 joblib
+pyarrow
+scipy

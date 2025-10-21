@@ -1,0 +1,28 @@
+{
+  "model_type": "LogisticRegression",
+  "training_date": "2025-10-21T17:56:43.681154",
+  "random_state": 42,
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
+  },
+  "training_samples": 216540,
+  "test_samples": 54136,
+  "num_features": 68,
+  "numeric_features": 43,
+  "categorical_features": 25,
+  "class_distribution": {
+    "train": {
+      "0": 210700,
+      "1": 5840
+    },
+    "test": {
+      "0": 52676,
+      "1": 1460
+    }
+  }
+}

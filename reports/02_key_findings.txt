@@ -1,0 +1,46 @@
+EXPLORATORY DATA ANALYSIS - KEY FINDINGS
+================================================================================
+
+### 1. Dataset Overview
+   - Total observations: 270,676
+   - Total features: 83
+   - Numeric features: 22
+   - Categorical features: 40
+   - Memory usage: 376.16 MB
+
+### 2. Data Quality
+   - Features with missing values: 82
+   - Highest missing rate: 100.00% (NominalPower_kW)
+
+### 3. Numeric Features
+   - Total numeric features analyzed: 22
+   - Features show varying distributions (see histograms)
+   - Some features may require scaling/transformation
+
+### 4. Feature Correlations
+   - Found 1 highly correlated feature pairs (|r| > 0.7)
+   - Strongest correlation: SensorValue ↔ ThresholdValue (r=0.853)
+   - Consider multicollinearity in modeling
+
+### 5. Top Predictors
+   - Identified 6 top predictors based on variance and completeness:
+     • UnitsProduced
+     • rotation_speed_rpm
+     • Duration_minutes
+     • temperature_C
+     • Cost
+
+### 6. Categorical Features
+   - 29 categorical features visualized
+   - Features show varying levels of class imbalance
+   - May require encoding for modeling
+
+### 7. Recommendations
+   - Feature engineering opportunities exist (time-based, aggregations)
+   - Consider handling missing values systematically
+   - Evaluate feature importance for model selection
+   - Address any data quality issues identified
+   - Consider dimensionality reduction if needed
+
+================================================================================
+Generated: 2025-10-21 10:59:13.210133
