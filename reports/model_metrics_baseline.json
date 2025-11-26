@@ -1,0 +1,28 @@
+{
+  "model_type": "LogisticRegression",
+  "training_date": "2025-11-26T11:57:33.664115",
+  "random_state": 42,
+  "test_metrics": {
+    "accuracy": 0.4086211987009153,
+    "precision": 0.02904398176666256,
+    "recall": 0.6432469304229195,
+    "f1": 0.05557847586491425,
+    "roc_auc": 0.6079789236009644,
+    "pr_auc": 0.10171118131505393
+  },
+  "training_samples": 216764,
+  "test_samples": 54192,
+  "num_features": 87,
+  "numeric_features": 87,
+  "categorical_features": 0,
+  "class_distribution": {
+    "train": {
+      "0": 210900,
+      "1": 5864
+    },
+    "test": {
+      "0": 52726,
+      "1": 1466
+    }
+  }
+}

@@ -42,10 +42,17 @@ warnings.filterwarnings('ignore')
 
 
 # Feature names (must match training script)
-# Excluded columns from training
+# IMPORTANT: Only 'target' should be excluded
+# All other leakage columns are removed during feature extraction
 EXCLUDED_FEATURES = [
-    'target', 'FaultType', 'PassFail', 'DefectType', 'Resolution',
-    'Comments', 'Notes', 'PartsReplaced',
+    'target'
+]
+
+# Legacy columns that should NOT be in processed data
+# (These are removed by extract_features.py, but listed here for reference)
+LEAKAGE_COLUMNS_REMOVED = [
+    'FaultType', 'PassFail', 'DefectType', 'DefectCount', 'Resolution',
+    'Comments', 'Notes', 'PartsReplaced', 'Acknowledged', 'AcknowledgedBy',
     'Date', 'AlertTimestamp', 'EventTimestamp', 'Timestamp', 'timestamp',
     'ScheduledDate', 'ActualDate', 'InspectionTime'
 ]

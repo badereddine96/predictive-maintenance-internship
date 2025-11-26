@@ -1,28 +1,56 @@
 {
-  "model_type": "LogisticRegression",
-  "training_date": "2025-10-21T17:56:43.681154",
+  "model_type": "XGBClassifier",
+  "training_date": "2025-11-26T17:06:05.544668",
   "random_state": 42,
   "test_metrics": {
-    "accuracy": 1.0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "roc_auc": 1.0,
-    "pr_auc": 1.0
+    "accuracy": 0.647232708882399,
+    "precision": 0.40782171349288937,
+    "recall": 0.6045764237048464,
+    "f1": 0.48707990264616025,
+    "roc_auc": 0.6995754991353363,
+    "pr_auc": 0.45275329928634567
   },
-  "training_samples": 216540,
-  "test_samples": 54136,
-  "num_features": 68,
-  "numeric_features": 43,
-  "categorical_features": 25,
+  "training_samples": 112309,
+  "test_samples": 28078,
+  "num_features": 41,
+  "numeric_features": 41,
+  "categorical_features": 0,
   "class_distribution": {
     "train": {
-      "0": 210700,
-      "1": 5840
+      "0": 81193,
+      "1": 31116
     },
     "test": {
-      "0": 52676,
-      "1": 1460
+      "0": 20299,
+      "1": 7779
+    }
+  },
+  "scale_pos_weight": 2.6093649569353388,
+  "optimal_threshold": {
+    "threshold": 0.4502216875553131,
+    "precision": 0.3778252134605726,
+    "recall": 0.7736212880833012,
+    "f1": 0.5076981481821701,
+    "accuracy": 0.5843364912030772
+  },
+  "threshold_analysis": {
+    "0.3": {
+      "precision": 0.30082702935758243,
+      "recall": 0.9866306723229207,
+      "f1": 0.4610717289438904,
+      "accuracy": 0.3609943728185768
+    },
+    "0.4": {
+      "precision": 0.3453109575518263,
+      "recall": 0.8993443887389124,
+      "f1": 0.49901922322479403,
+      "accuracy": 0.49971507942161125
+    },
+    "0.5": {
+      "precision": 0.40782171349288937,
+      "recall": 0.6045764237048464,
+      "f1": 0.48707990264616025,
+      "accuracy": 0.647232708882399
     }
   }
 }
