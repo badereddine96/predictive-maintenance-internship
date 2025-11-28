@@ -1,0 +1,24 @@
+# Web Application Dependencies
+# Install with: pip install -r web_app/requirements_web.txt
+
+# Web Framework
+Flask>=3.0.0
+Flask-CORS>=4.0.0
+
+# Database
+Flask-SQLAlchemy>=3.1.0
+SQLAlchemy>=2.0.0
+
+# Forms and Validation
+Flask-WTF>=1.2.0
+WTForms>=3.1.0
+
+# Date/Time
+python-dateutil>=2.8.0
+
+# Already in main requirements.txt (but listed for reference)
+# pandas>=2.1.0
+# numpy>=1.24.0
+# scikit-learn>=1.3.0
+# xgboost>=2.0.0
+# joblib>=1.3.0

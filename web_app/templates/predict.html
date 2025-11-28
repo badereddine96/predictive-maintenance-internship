@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Make Prediction - Predictive Maintenance{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <h2 class="mb-4">
+            <i class="bi bi-calculator-fill text-primary"></i>
+            Make a Prediction
+        </h2>
+
+        <!-- Prediction Form -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Enter Sensor Readings</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('predict_page') }}">
+                    <!-- Machine Info -->
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label for="machine_id" class="form-label">Machine ID</label>
+                            <input type="text" class="form-control" id="machine_id" name="machine_id"
+                                   value="{{ features.machine_id if features else 'M002' }}"
+                                   placeholder="e.g., M002">
+                        </div>
+                    </div>
+
+                    <!-- Required Sensor Readings -->
+                    <h6 class="border-bottom pb-2 mb-3">Required Sensor Readings</h6>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="temperature_C" class="form-label">
+                                Temperature (°C) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" step="0.1" class="form-control" id="temperature_C"
+                                   name="temperature_C" required
+                                   value="{{ features.temperature_C if features else '75.2' }}"
+                                   placeholder="e.g., 75.2">
+                            <small class="form-text text-muted">Range: -50 to 200°C</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="vibration_mm_s" class="form-label">
+                                Vibration (mm/s) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" step="0.1" class="form-control" id="vibration_mm_s"
+                                   name="vibration_mm_s" required
+                                   value="{{ features.vibration_mm_s if features else '2.8' }}"
+                                   placeholder="e.g., 2.8">
+                            <small class="form-text text-muted">Range: 0 to 50 mm/s</small>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="power_consumption_kW" class="form-label">
+                                Power Consumption (kW) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" step="0.1" class="form-control" id="power_consumption_kW"
+                                   name="power_consumption_kW" required
+                                   value="{{ features.power_consumption_kW if features else '27.5' }}"
+                                   placeholder="e.g., 27.5">
+                            <small class="form-text text-muted">Range: 0 to 1000 kW</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="rotation_speed_rpm" class="form-label">
+                                Rotation Speed (RPM) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" step="1" class="form-control" id="rotation_speed_rpm"
+                                   name="rotation_speed_rpm" required
+                                   value="{{ features.rotation_speed_rpm if features else '350' }}"
+                                   placeholder="e.g., 350">
+                            <small class="form-text text-muted">Range: 0 to 10000 RPM</small>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="noise_level_dB" class="form-label">
+                                Noise Level (dB) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" step="0.1" class="form-control" id="noise_level_dB"
+                                   name="noise_level_dB" required
+                                   value="{{ features.noise_level_dB if features else '82.0' }}"
+                                   placeholder="e.g., 82.0">
+                            <small class="form-text text-muted">Range: 0 to 200 dB</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="threshold" class="form-label">
+                                Classification Threshold
+                            </label>
+                            <input type="number" step="0.01" class="form-control" id="threshold"
+                                   name="threshold"
+                                   value="0.45"
+                                   placeholder="0.45">
+                            <small class="form-text text-muted">Default: 0.45 (optimal)</small>
+                        </div>
+                    </div>
+
+                    <!-- Optional Environmental Data -->
+                    <h6 class="border-bottom pb-2 mb-3 mt-4">
+                        Optional Environmental Data
+                        <small class="text-muted">(can be left empty)</small>
+                    </h6>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="AmbientTemp_C" class="form-label">Ambient Temperature (°C)</label>
+                            <input type="number" step="0.1" class="form-control" id="AmbientTemp_C"
+                                   name="AmbientTemp_C"
+                                   value="{{ features.AmbientTemp_C if features else '' }}"
+                                   placeholder="e.g., 22.5">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="Humidity_pct" class="form-label">Humidity (%)</label>
+                            <input type="number" step="0.1" class="form-control" id="Humidity_pct"
+                                   name="Humidity_pct"
+                                   value="{{ features.Humidity_pct if features else '' }}"
+                                   placeholder="e.g., 45.0">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="AirPressure_mbar" class="form-label">Air Pressure (mbar)</label>
+                            <input type="number" step="0.1" class="form-control" id="AirPressure_mbar"
+                                   name="AirPressure_mbar"
+                                   value="{{ features.AirPressure_mbar if features else '' }}"
+                                   placeholder="e.g., 1013.25">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="DustLevel_mg_m3" class="form-label">Dust Level (mg/m³)</label>
+                            <input type="number" step="0.01" class="form-control" id="DustLevel_mg_m3"
+                                   name="DustLevel_mg_m3"
+                                   value="{{ features.DustLevel_mg_m3 if features else '' }}"
+                                   placeholder="e.g., 0.8">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-calculator"></i> Make Prediction
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Results -->
+        {% if result %}
+        <div class="card mt-4">
+            <div class="card-header {% if result.prediction == 1 %}bg-danger{% else %}bg-success{% endif %} text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-check-circle-fill"></i> Prediction Results
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3>
+                            Prediction:
+                            {% if result.prediction == 1 %}
+                                <span class="badge bg-danger fs-4">FAULT</span>
+                            {% else %}
+                                <span class="badge bg-success fs-4">NO FAULT</span>
+                            {% endif %}
+                        </h3>
+                    </div>
+                    <div class="col-md-6">
+                        <h3>
+                            Probability: <span class="text-primary">{{ "%.1f"|format(result.probability * 100) }}%</span>
+                        </h3>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Confidence Level:</strong>
+                        {% if result.confidence == 'high' %}
+                            <span class="badge bg-success">High</span>
+                        {% elif result.confidence == 'medium' %}
+                            <span class="badge bg-warning">Medium</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Low</span>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Threshold Used:</strong> {{ result.threshold }}
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong><i class="bi bi-lightbulb"></i> Recommendation:</strong>
+                    {{ result.recommendation }}
+                </div>
+
+                <div class="text-muted">
+                    <small>Prediction ID: #{{ result.prediction_id }}</small>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

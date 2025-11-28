@@ -1,6 +1,6 @@
 {
   "model_type": "XGBClassifier",
-  "training_date": "2025-11-26T17:06:05.544668",
+  "training_date": "2025-11-27T12:18:28.205554",
   "random_state": 42,
   "test_metrics": {
     "accuracy": 0.647232708882399,
